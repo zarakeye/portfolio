@@ -7,6 +7,16 @@ export type ProjectLink = {
   kind: 'demo' | 'code' | 'package' | 'site';
 };
 
+/**
+ * Une capture d'écran du projet, dans public/projets/. Tant que le fichier n'y est pas, la carte
+ * s'affiche sans elle : on peut ajouter les captures une à une, sans toucher au code.
+ */
+export type Screenshot = {
+  file: string;
+  /** Ce que montre la capture, pour qui ne la voit pas. */
+  alt: string;
+};
+
 /** Un identifiant de démonstration affiché sur la carte, pour essayer le projet sans demander. */
 export type DemoCredential = { label: string; value: string };
 
@@ -18,6 +28,8 @@ export type Project = {
   /** Points forts, montrés seulement pour le projet mis en avant. */
   highlights?: string[];
   stack: Technology[];
+  /** La première est l'image principale de la carte ; les suivantes, pour le projet phare. */
+  screenshots: Screenshot[];
   links: ProjectLink[];
   demoCredentials?: DemoCredential[];
   /** Précision sur la démo (données fictives, réinitialisation…). */
@@ -39,9 +51,35 @@ export const FEATURED_PROJECT: Project = {
     "Des droits d'accès hérités d'un arbre de groupes, protégés par des tests d'intégration sur une vraie base.",
     "Le droit à l'image vérifié par l'application : les personnes taguées sur une photo sont comparées à leurs autorisations, et une galerie publique est bloquée si l'une d'elles a refusé.",
     "L'accessibilité au quotidien : lien d'évitement, noms accessibles, erreurs annoncées aux lecteurs d'écran, tests qui trouvent les éléments par leur rôle.",
-    "Documenté chapitre par chapitre. Construit avec un agent IA comme partenaire de réflexion et de code : chaque décision reste la mienne, chaque changement passe la vérification des types et les tests.",
+    'Documenté chapitre par chapitre. Construit avec un agent IA comme partenaire de réflexion et de code : chaque décision reste la mienne, chaque changement passe la vérification des types et les tests.',
   ],
-  stack: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'React Hook Form', 'tRPC', 'Prisma', 'PostgreSQL', 'Docker', 'Vitest', 'Playwright'],
+  stack: [
+    'Next.js',
+    'React',
+    'TypeScript',
+    'Tailwind CSS',
+    'React Hook Form',
+    'tRPC',
+    'Prisma',
+    'PostgreSQL',
+    'Docker',
+    'Vitest',
+    'Playwright',
+  ],
+  screenshots: [
+    {
+      file: 'akfc-accueil.jpg',
+      alt: "Page d'accueil du site du club : présentation, actualités et horaires des cours.",
+    },
+    {
+      file: 'akfc-mediatheque.jpg',
+      alt: "La médiathèque en administration : l'explorateur de fichiers, une photo sélectionnée et les personnes qui y sont taguées.",
+    },
+    {
+      file: 'akfc-galerie.jpg',
+      alt: "Une galerie publique bloquée : chaque personne taguée a un verdict vert ou rouge selon son droit à l'image.",
+    },
+  ],
   links: [
     { label: 'Essayer la démo', href: 'https://killercoda.com/zarakeye/scenario/akfc-demo', kind: 'demo' },
     { label: 'Site du club', href: 'https://akfc.fr', kind: 'site' },
@@ -60,6 +98,7 @@ export const TRAINING_PROJECTS: Project[] = [
     description:
       "Migration vers React d'une application interne de gestion des employés, avec une bibliothèque de composant créée pour remplacer un plugin jQuery. Après la formation, je lui ai ajouté une API Express avec Prisma et PostgreSQL, sécurisée et documentée.",
     stack: ['React', 'TypeScript', 'Zustand', 'Vite', 'Tailwind CSS', 'Node.js / Express', 'Prisma', 'PostgreSQL'],
+    screenshots: [{ file: 'hrnet.jpg', alt: 'La liste des employés de HRnet, dans le tableau de react-ts-tab-lib.' }],
     links: [
       { label: 'Démo', href: `https://hrnet.${DOMAIN}`, kind: 'demo' },
       { label: "Code de l'interface", href: `${GITHUB}/HRnet`, kind: 'code' },
@@ -73,8 +112,14 @@ export const TRAINING_PROJECTS: Project[] = [
     name: 'react-ts-tab-lib',
     tagline: 'Un composant Table React publié sur npm',
     description:
-      "Un tableau générique et typé : tri, recherche, pagination, et des styles personnalisables avec Tailwind, accessibles par défaut. Né pour HRnet, il sert aussi dans AKFC.",
+      'Un tableau générique et typé : tri, recherche, pagination, et des styles personnalisables avec Tailwind, accessibles par défaut. Né pour HRnet, il sert aussi dans AKFC.',
     stack: ['React', 'TypeScript', 'Tailwind CSS', 'Vite', 'Vitest'],
+    screenshots: [
+      {
+        file: 'react-ts-tab-lib.jpg',
+        alt: 'La page de démonstration de react-ts-tab-lib : un tableau trié, avec recherche et pagination.',
+      },
+    ],
     links: [
       { label: 'Démo', href: `https://tablelib.${DOMAIN}`, kind: 'demo' },
       { label: 'Code', href: `${GITHUB}/react-ts-tab-lib`, kind: 'code' },
@@ -87,7 +132,19 @@ export const TRAINING_PROJECTS: Project[] = [
     tagline: "L'espace client d'une banque en ligne",
     description:
       "Connexion, profil modifiable et état global avec Redux Toolkit, puis la spécification en Swagger des routes de transactions à venir. Après la formation, j'ai repris et sécurisé son API Express et MongoDB.",
-    stack: ['React', 'TypeScript', 'Redux Toolkit', 'React Router', 'Vite', 'Tailwind CSS', 'Node.js / Express', 'MongoDB'],
+    stack: [
+      'React',
+      'TypeScript',
+      'Redux Toolkit',
+      'React Router',
+      'Vite',
+      'Tailwind CSS',
+      'Node.js / Express',
+      'MongoDB',
+    ],
+    screenshots: [
+      { file: 'argentbank.jpg', alt: "L'espace client d'ArgentBank : le profil de l'utilisateur et ses comptes." },
+    ],
     links: [
       { label: 'Démo', href: `https://argentbank.${DOMAIN}`, kind: 'demo' },
       { label: "Code de l'interface", href: `${GITHUB}/argentbank`, kind: 'code' },
@@ -106,6 +163,12 @@ export const TRAINING_PROJECTS: Project[] = [
     description:
       "Graphiques d'activité, de sessions et de performance avec Recharts, alimentés par une API, et une couche de données qui met ses réponses en forme. Après la formation, l'API est passée de données écrites en dur à MongoDB.",
     stack: ['React', 'TypeScript', 'Recharts', 'React Router', 'Vite', 'Tailwind CSS', 'Node.js / Express', 'MongoDB'],
+    screenshots: [
+      {
+        file: 'sportsee.jpg',
+        alt: "Le tableau de bord de SportSee : activité quotidienne, sessions, performance et score d'un utilisateur.",
+      },
+    ],
     links: [
       { label: 'Démo', href: `https://sportsee.${DOMAIN}`, kind: 'demo' },
       { label: "Code de l'interface", href: `${GITHUB}/SportSee_frontend`, kind: 'code' },
@@ -119,6 +182,9 @@ export const TRAINING_PROJECTS: Project[] = [
     description:
       "Les pages d'accueil, de logement et d'erreur avec React Router ; des composants réutilisables (carrousel, menus dépliants) et des animations en Sass.",
     stack: ['React', 'TypeScript', 'React Router', 'Vite', 'Sass'],
+    screenshots: [
+      { file: 'kasa.jpg', alt: "La page d'un logement sur Kasa : carrousel de photos, hôte, équipements." },
+    ],
     links: [
       { label: 'Démo', href: `https://kasa.${DOMAIN}`, kind: 'demo' },
       { label: 'Code', href: `${GITHUB}/kasa-app`, kind: 'code' },

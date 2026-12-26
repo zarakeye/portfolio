@@ -8,7 +8,9 @@ import { TECHNOLOGY_FAMILIES, type Technology, type TechnologyFamily } from '#/d
 function projectsByTechnology() {
   const byFamily = new Map<TechnologyFamily, Map<Technology, string[]>>();
   for (const technology of Object.keys(TECHNOLOGY_FAMILIES) as Technology[]) {
-    const projects = ALL_PROJECTS.filter((project) => project.stack.includes(technology)).map((project) => project.name);
+    const projects = ALL_PROJECTS.filter((project) => project.stack.includes(technology)).map(
+      (project) => project.name,
+    );
     if (projects.length === 0) continue;
     const family = TECHNOLOGY_FAMILIES[technology];
     if (!byFamily.has(family)) byFamily.set(family, new Map());
@@ -22,7 +24,7 @@ export function Skills() {
     <div className="grid gap-8 sm:grid-cols-2">
       {[...projectsByTechnology()].map(([family, technologies]) => (
         <div key={family}>
-          <h3 className="mb-3 text-lg font-semibold">{family}</h3>
+          <h3 className="mb-3 font-display text-xl font-semibold text-accent">{family}</h3>
           <dl className="space-y-2">
             {[...technologies].map(([technology, projects]) => (
               <div key={technology} className="flex flex-wrap gap-x-2">

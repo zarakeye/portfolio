@@ -9,7 +9,10 @@ En ligne : **https://stephanebazze.fr**
 
 - **Next.js 16 en export statique** (`output: 'export'`) : `npm run build` écrit le site complet dans
   `out/`. Pas de serveur Node en production : Caddy sert les fichiers sur mon serveur.
-- **TypeScript** strict, **Tailwind CSS 4**.
+- **TypeScript** strict, **Tailwind CSS 4**, code formaté par **Prettier** (`npm run format`).
+- **Identité visuelle** : tabac, cuir et cuivre. Thème sombre par défaut, thème clair au choix
+  (bouton de l'en-tête, choix retenu dans le navigateur, appliqué avant l'affichage). Titres en
+  **Fraunces**, intégrée au site (`@fontsource-variable/fraunces`), sans appel à un service tiers.
 - **Les contenus sont des données**, séparées de la mise en page, chacun écrit une seule fois :
   - `src/data/profile.ts` : ma présentation, mon parcours, mes contacts ;
   - `src/data/projects.ts` : les projets (texte, technologies, liens, identifiants de démo) ;
@@ -17,16 +20,20 @@ En ligne : **https://stephanebazze.fr**
     déduit des projets : chaque technologie y apparaît avec les projets qui l'emploient ;
   - `src/data/sections.ts` : les sections de la page, qui donnent à la fois le menu et les titres.
 - **Ma photo** : `public/photo.jpg`, déposée telle quelle. Sans elle, le site affiche mes initiales.
+- **Les captures des projets** : `public/projets/<fichier>.jpg`, 1440 × 900, déclarées dans
+  `projects.ts` avec leur texte alternatif. Une capture absente n'est simplement pas affichée.
 
 ## Accessibilité
 
 - Lien d'évitement « Aller au contenu », navigation complète au clavier, titres hiérarchisés,
   sections nommées, liens qui disent où ils mènent, même lus hors contexte.
-- Couleurs par rôle (`globals.css`), en clair et en sombre selon le réglage du système, toutes au
-  niveau AA de contraste (WCAG) ; défilement doux seulement si l'utilisateur n'a pas demandé de
-  réduire les animations.
+- Couleurs par rôle (`globals.css`), en sombre et en clair, toutes au niveau AA de contraste
+  (WCAG). Défilement doux, apparition des sections et cartes qui se soulèvent au survol
+  seulement si l'utilisateur n'a pas demandé de réduire les animations ; l'apparition est en CSS
+  seul (animation pilotée par le défilement) : sans elle, les sections s'affichent normalement.
 - `npm test` passe la page au contrôle automatique **axe-core**, et vérifie la structure : un seul
-  titre de niveau 1, une section par entrée du menu, une démo et un code pour chaque projet.
+  titre de niveau 1, une section par entrée du menu, une démo et un code pour chaque projet ;
+  et le bouton de thème (bascule, choix retenu).
 
 ## Commandes
 

@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import { SiteHeader } from '#/components/SiteHeader';
 import { SkipLink } from '#/components/SkipLink';
+import { THEME_SCRIPT } from '#/components/theme';
 import { PROFILE } from '#/data/profile';
 import './globals.css';
 
@@ -16,7 +17,11 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="fr">
+    // suppressHydrationWarning : THEME_SCRIPT peut poser data-theme sur <html> avant React.
+    <html lang="fr" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
       <body className="bg-surface font-sans text-fg antialiased">
         <SkipLink />
         <SiteHeader />

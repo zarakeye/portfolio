@@ -17,7 +17,9 @@ export function DemoAccess({ project }: { project: Project }) {
           ))}
         </dl>
       )}
-      {project.demoNote && <p className={project.demoCredentials ? 'mt-2 text-muted' : 'text-muted'}>{project.demoNote}</p>}
+      {project.demoNote && (
+        <p className={project.demoCredentials ? 'mt-2 text-muted' : 'text-muted'}>{project.demoNote}</p>
+      )}
     </div>
   );
 }
