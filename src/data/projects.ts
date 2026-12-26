@@ -65,7 +65,7 @@ export const TRAINING_PROJECTS: Project[] = [
       { label: "Code de l'interface", href: `${GITHUB}/HRnet`, kind: 'code' },
       { label: "Code de l'API", href: `${GITHUB}/hrnet-backend`, kind: 'code' },
     ],
-    demoCredentials: [{ label: 'Mot de passe', value: 'PassHRnet' }],
+    demoCredentials: [{ label: 'Mot de passe', value: 'hrnet-demo-pass' }],
     demoNote: 'Données fictives, réinitialisées chaque nuit.',
   },
   {
