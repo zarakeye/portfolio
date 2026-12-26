@@ -1,0 +1,54 @@
+@import 'tailwindcss';
+
+/*
+ * Les couleurs du site, par rôle. Chaque rôle a une valeur claire et une valeur sombre ; les
+ * composants n'emploient que les rôles (bg-surface, text-muted…), jamais une couleur en dur.
+ * Contrastes vérifiés (WCAG AA) : texte courant et secondaire sur le fond et les cartes,
+ * accent sur le fond, texte de l'accent sur l'accent.
+ */
+:root {
+  --surface: #fafaf9;
+  --card: #ffffff;
+  --fg: #1c1917;
+  --muted: #57534e;
+  --border: #e7e5e4;
+  --accent: #0f766e;
+  --accent-fg: #ffffff;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --surface: #1c1917;
+    --card: #292524;
+    --fg: #fafaf9;
+    --muted: #d6d3d1;
+    --border: #44403c;
+    --accent: #5eead4;
+    --accent-fg: #042f2e;
+  }
+}
+
+@theme inline {
+  --color-surface: var(--surface);
+  --color-card: var(--card);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-fg: var(--accent-fg);
+}
+
+html {
+  color-scheme: light dark;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Les ancres de section ne passent pas sous l'en-tête collant. */
+section[id] {
+  scroll-margin-top: 5rem;
+}

@@ -1,0 +1,129 @@
+import type { Technology } from './technologies';
+
+export type ProjectLink = {
+  /** Ce que le lien ouvre, dit pour lui-même (« Code de l'API »), lisible hors contexte. */
+  label: string;
+  href: string;
+  kind: 'demo' | 'code' | 'package' | 'site';
+};
+
+/** Un identifiant de démonstration affiché sur la carte, pour essayer le projet sans demander. */
+export type DemoCredential = { label: string; value: string };
+
+export type Project = {
+  slug: string;
+  name: string;
+  tagline: string;
+  description: string;
+  /** Points forts, montrés seulement pour le projet mis en avant. */
+  highlights?: string[];
+  stack: Technology[];
+  links: ProjectLink[];
+  demoCredentials?: DemoCredential[];
+  /** Précision sur la démo (données fictives, réinitialisation…). */
+  demoNote?: string;
+};
+
+const GITHUB = 'https://github.com/zarakeye';
+const DOMAIN = 'stephanebazze.fr';
+
+/** Le projet phare, présenté en grand en tête de la section « Projets ». */
+export const FEATURED_PROJECT: Project = {
+  slug: 'akfc',
+  name: 'AKFC',
+  tagline: "L'application de mon club de kung-fu, en production",
+  description:
+    "Une vitrine que les administrateurs du club mettent à jour eux-mêmes, et une plateforme de gestion de l'association : espace membre, droits par groupes, médiathèque, droit à l'image des mineurs. Conçue et construite seul, bénévolement, de la base de données au déploiement.",
+  highlights: [
+    "Full-stack TypeScript : Next.js et React, tRPC, Prisma sur PostgreSQL, déployé avec Docker sur un serveur que j'administre.",
+    "Des droits d'accès hérités d'un arbre de groupes, protégés par des tests d'intégration sur une vraie base.",
+    "Le droit à l'image vérifié par l'application : les personnes taguées sur une photo sont comparées à leurs autorisations, et une galerie publique est bloquée si l'une d'elles a refusé.",
+    "L'accessibilité au quotidien : lien d'évitement, noms accessibles, erreurs annoncées aux lecteurs d'écran, tests qui trouvent les éléments par leur rôle.",
+    "Documenté chapitre par chapitre. Construit avec un agent IA comme partenaire de réflexion et de code : chaque décision reste la mienne, chaque changement passe la vérification des types et les tests.",
+  ],
+  stack: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'React Hook Form', 'tRPC', 'Prisma', 'PostgreSQL', 'Docker', 'Vitest', 'Playwright'],
+  links: [
+    { label: 'Essayer la démo', href: 'https://killercoda.com/zarakeye/scenario/akfc-demo', kind: 'demo' },
+    { label: 'Site du club', href: 'https://akfc.fr', kind: 'site' },
+    { label: 'Code', href: `${GITHUB}/akfc`, kind: 'code' },
+  ],
+  demoNote:
+    "La démo lance pour vous une copie jetable de l'application, avec des données fictives, pendant une heure. Des parcours guidés montrent chaque fonctionnalité.",
+};
+
+/** Les projets de la formation, dans l'ordre où ils sont présentés. */
+export const TRAINING_PROJECTS: Project[] = [
+  {
+    slug: 'hrnet',
+    name: 'HRnet',
+    tagline: "Application RH : d'une application jQuery à React",
+    description:
+      "Migration vers React d'une application interne de gestion des employés, avec une bibliothèque de composant créée pour remplacer un plugin jQuery. Après la formation, je lui ai ajouté une API Express avec Prisma et PostgreSQL, sécurisée et documentée.",
+    stack: ['React', 'TypeScript', 'Zustand', 'Vite', 'Tailwind CSS', 'Node.js / Express', 'Prisma', 'PostgreSQL'],
+    links: [
+      { label: 'Démo', href: `https://hrnet.${DOMAIN}`, kind: 'demo' },
+      { label: "Code de l'interface", href: `${GITHUB}/HRnet`, kind: 'code' },
+      { label: "Code de l'API", href: `${GITHUB}/hrnet-backend`, kind: 'code' },
+    ],
+    demoCredentials: [{ label: 'Mot de passe', value: 'PassHRnet' }],
+    demoNote: 'Données fictives, réinitialisées chaque nuit.',
+  },
+  {
+    slug: 'react-ts-tab-lib',
+    name: 'react-ts-tab-lib',
+    tagline: 'Un composant Table React publié sur npm',
+    description:
+      "Un tableau générique et typé : tri, recherche, pagination, et des styles personnalisables avec Tailwind, accessibles par défaut. Né pour HRnet, il sert aussi dans AKFC.",
+    stack: ['React', 'TypeScript', 'Tailwind CSS', 'Vite', 'Vitest'],
+    links: [
+      { label: 'Démo', href: `https://tablelib.${DOMAIN}`, kind: 'demo' },
+      { label: 'Code', href: `${GITHUB}/react-ts-tab-lib`, kind: 'code' },
+      { label: 'Paquet npm', href: 'https://www.npmjs.com/package/react-ts-tab-lib', kind: 'package' },
+    ],
+  },
+  {
+    slug: 'argentbank',
+    name: 'ArgentBank',
+    tagline: "L'espace client d'une banque en ligne",
+    description:
+      "Connexion, profil modifiable et état global avec Redux Toolkit, puis la spécification en Swagger des routes de transactions à venir. Après la formation, j'ai repris et sécurisé son API Express et MongoDB.",
+    stack: ['React', 'TypeScript', 'Redux Toolkit', 'React Router', 'Vite', 'Tailwind CSS', 'Node.js / Express', 'MongoDB'],
+    links: [
+      { label: 'Démo', href: `https://argentbank.${DOMAIN}`, kind: 'demo' },
+      { label: "Code de l'interface", href: `${GITHUB}/argentbank`, kind: 'code' },
+      { label: "Code de l'API", href: `${GITHUB}/argentBank_backend`, kind: 'code' },
+    ],
+    demoCredentials: [
+      { label: 'Identifiant', value: 'tony@stark.com' },
+      { label: 'Mot de passe', value: 'password123' },
+    ],
+    demoNote: 'Comptes de démonstration réinitialisés chaque nuit.',
+  },
+  {
+    slug: 'sportsee',
+    name: 'SportSee',
+    tagline: "Un tableau de bord d'analytics sportives",
+    description:
+      "Graphiques d'activité, de sessions et de performance avec Recharts, alimentés par une API, et une couche de données qui met ses réponses en forme. Après la formation, l'API est passée de données écrites en dur à MongoDB.",
+    stack: ['React', 'TypeScript', 'Recharts', 'React Router', 'Vite', 'Tailwind CSS', 'Node.js / Express', 'MongoDB'],
+    links: [
+      { label: 'Démo', href: `https://sportsee.${DOMAIN}`, kind: 'demo' },
+      { label: "Code de l'interface", href: `${GITHUB}/SportSee_frontend`, kind: 'code' },
+      { label: "Code de l'API", href: `${GITHUB}/sportsee-backend`, kind: 'code' },
+    ],
+  },
+  {
+    slug: 'kasa',
+    name: 'Kasa',
+    tagline: 'Un site de location entre particuliers',
+    description:
+      "Les pages d'accueil, de logement et d'erreur avec React Router ; des composants réutilisables (carrousel, menus dépliants) et des animations en Sass.",
+    stack: ['React', 'TypeScript', 'React Router', 'Vite', 'Sass'],
+    links: [
+      { label: 'Démo', href: `https://kasa.${DOMAIN}`, kind: 'demo' },
+      { label: 'Code', href: `${GITHUB}/kasa-app`, kind: 'code' },
+    ],
+  },
+];
+
+export const ALL_PROJECTS: Project[] = [FEATURED_PROJECT, ...TRAINING_PROJECTS];
