@@ -110,6 +110,7 @@ export const TRAINING_PROJECTS: Project[] = [
       { label: "Code de l'interface", href: `${GITHUB}/HRnet`, kind: 'code' },
       { label: "Code de l'API", href: `${GITHUB}/hrnet-backend`, kind: 'code' },
     ],
+    hasCaseStudy: true,
     demoCredentials: [{ label: 'Mot de passe', value: 'hrnet-demo-pass' }],
     demoNote: 'Données fictives, réinitialisées chaque nuit.',
   },
@@ -199,3 +200,10 @@ export const TRAINING_PROJECTS: Project[] = [
 ];
 
 export const ALL_PROJECTS: Project[] = [FEATURED_PROJECT, ...TRAINING_PROJECTS];
+
+/** Un projet par son slug ; une faute de frappe arrête la construction du site. */
+export function projectBySlug(slug: string): Project {
+  const project = ALL_PROJECTS.find((candidate) => candidate.slug === slug);
+  if (!project) throw new Error(`Projet inconnu : ${slug}`);
+  return project;
+}
