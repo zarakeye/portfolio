@@ -69,11 +69,11 @@ export const FEATURED_PROJECT: Project = {
   screenshots: [
     {
       file: 'akfc-accueil.jpg',
-      alt: "Page d'accueil du site du club : présentation, actualités et horaires des cours.",
+      alt: "Page d'accueil du site du club : le carrousel de photos des entraînements, puis le logo.",
     },
     {
       file: 'akfc-mediatheque.jpg',
-      alt: "La médiathèque en administration : l'explorateur de fichiers, une photo sélectionnée et les personnes qui y sont taguées.",
+      alt: "La médiathèque en administration : l'arborescence des dossiers, trois photos, et l'aperçu de celle qui est sélectionnée.",
     },
     {
       file: 'akfc-galerie.jpg',
