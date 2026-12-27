@@ -1,4 +1,4 @@
-import type { Project } from '#/data/projects';
+import { caseStudyPath, type Project } from '#/data/projects';
 import { DemoAccess } from './DemoAccess';
 import { ProjectLinks } from './ProjectLinks';
 import { ProjectScreenshot } from './ProjectScreenshot';
@@ -23,7 +23,7 @@ export function ProjectCard({ project }: { project: Project }) {
       <TechList stack={project.stack} label={`Technologies de ${project.name}`} />
       <DemoAccess project={project} />
       <div className="mt-auto pt-2">
-        <ProjectLinks links={project.links} projectName={project.name} />
+        <ProjectLinks links={project.links} projectName={project.name} caseStudyHref={caseStudyPath(project)} />
       </div>
     </article>
   );

@@ -31,10 +31,15 @@ export type Project = {
   /** La première est l'image principale de la carte ; les suivantes, pour le projet phare. */
   screenshots: Screenshot[];
   links: ProjectLink[];
+  /** Le projet a son étude de cas, à l'adresse /projets/<slug>/ (voir caseStudyPath). */
+  hasCaseStudy?: boolean;
   demoCredentials?: DemoCredential[];
   /** Précision sur la démo (données fictives, réinitialisation…). */
   demoNote?: string;
 };
+
+/** L'adresse de l'étude de cas d'un projet, s'il en a une. */
+export const caseStudyPath = (project: Project) => (project.hasCaseStudy ? `/projets/${project.slug}/` : undefined);
 
 const GITHUB = 'https://github.com/zarakeye';
 const DOMAIN = 'stephanebazze.fr';
@@ -77,7 +82,7 @@ export const FEATURED_PROJECT: Project = {
     },
     {
       file: 'akfc-galerie.jpg',
-      alt: "Une galerie publique bloquée : chaque personne taguée a un verdict vert ou rouge selon son droit à l'image.",
+      alt: "Une galerie publique bloquée : pour chaque photo et chaque usage, un verdict vert, orange ou rouge selon l'accord des personnes taguées.",
     },
   ],
   links: [
@@ -85,6 +90,7 @@ export const FEATURED_PROJECT: Project = {
     { label: 'Site du club', href: 'https://akfc.fr', kind: 'site' },
     { label: 'Code', href: `${GITHUB}/akfc`, kind: 'code' },
   ],
+  hasCaseStudy: true,
   demoNote:
     "La démo lance pour vous une copie jetable de l'application, avec des données fictives, pendant une heure. Des parcours guidés montrent chaque fonctionnalité.",
 };

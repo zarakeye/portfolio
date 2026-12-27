@@ -1,7 +1,8 @@
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import axe from 'axe-core';
+import type { ReactElement } from 'react';
 import { SiteHeader } from '#/components/SiteHeader';
-import { ALL_PROJECTS } from '#/data/projects';
+import { ALL_PROJECTS, caseStudyPath } from '#/data/projects';
 import { SECTIONS } from '#/data/sections';
 import Home from './page';
 
@@ -27,9 +28,9 @@ describe("page d'accueil", () => {
   it('a un seul titre de niveau 1, et une section titrée par entrée du menu', () => {
     renderPage();
     expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
-    const menu = screen.getByRole('navigation', { name: 'Sections de la page' });
+    const menu = screen.getByRole('navigation', { name: "Sections de l'accueil" });
     for (const section of SECTIONS) {
-      expect(within(menu).getByRole('link', { name: section.title }).getAttribute('href')).toBe(`#${section.id}`);
+      expect(within(menu).getByRole('link', { name: section.title }).getAttribute('href')).toBe(`/#${section.id}`);
       expect(screen.getByRole('region', { name: section.title }).id).toBe(section.id);
     }
   });
@@ -51,6 +52,36 @@ describe("page d'accueil", () => {
       (credential) => credential.value,
     );
     expect(values.filter((value) => value === '' || value.startsWith('__'))).toEqual([]);
+  });
+});
+
+describe('études de cas', () => {
+  const pages = import.meta.glob<{ default: () => ReactElement }>('./projets/*/page.tsx');
+  const projects = ALL_PROJECTS.filter((project) => project.hasCaseStudy);
+
+  it('ont une page chacune, et chaque page appartient à un projet qui la signale', () => {
+    expect(Object.keys(pages).sort()).toEqual(projects.map((project) => `./projets/${project.slug}/page.tsx`).sort());
+  });
+
+  it.each(projects)('$name : accessible (axe), reliée à sa carte, sommaire fidèle aux sections', async (project) => {
+    const { default: Page } = await pages[`./projets/${project.slug}/page.tsx`]();
+    const { container, unmount } = render(
+      <main>
+        <Page />
+      </main>,
+    );
+    const results = await axe.run(container, { rules: { 'color-contrast': { enabled: false } } });
+    expect(results.violations.map((violation) => `${violation.id} : ${violation.help}`)).toEqual([]);
+    expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
+    for (const link of within(screen.getByRole('navigation', { name: 'Sommaire' })).getAllByRole('link')) {
+      expect(screen.getByRole('region', { name: link.textContent! }).id).toBe(link.getAttribute('href')!.slice(1));
+    }
+    unmount();
+
+    renderPage();
+    const card = screen.getByRole('article', { name: project.name });
+    const link = within(card).getByRole('link', { name: /^Lire l'étude de cas/ });
+    expect(`${link.getAttribute('href')!.replace(/\/$/, '')}/`).toBe(caseStudyPath(project));
   });
 });
 
