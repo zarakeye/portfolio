@@ -119,7 +119,7 @@ export const TRAINING_PROJECTS: Project[] = [
     name: 'react-ts-tab-lib',
     tagline: 'Un composant Table React publié sur npm',
     description:
-      'Un tableau générique et typé : tri, recherche, pagination, et des styles personnalisables avec Tailwind, aux contrastes conformes par défaut. Né pour HRnet, il sert aussi dans AKFC.',
+      "Un tableau générique et typé : tri, recherche, pagination, et des styles personnalisables avec Tailwind. Il s'utilise au clavier comme à la souris. Né pour HRnet, il sert aussi dans AKFC.",
     stack: ['React', 'TypeScript', 'Tailwind CSS', 'Vite', 'Vitest'],
     screenshots: [
       {

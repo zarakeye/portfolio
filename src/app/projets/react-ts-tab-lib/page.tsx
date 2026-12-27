@@ -5,6 +5,9 @@ import { projectBySlug } from '#/data/projects';
 
 const project = projectBySlug('react-ts-tab-lib');
 
+/** La doc du dépôt qui raconte l'évolution du composant. */
+const EVOLUTION_DOC = `${project.links.find((link) => link.kind === 'code')?.href}/blob/main/docs/evolution.md`;
+
 const introduction =
   "Ma première bibliothèque publiée sur npm : un tableau pour React, générique et typé. Écrit pour un projet, réutilisé dans un autre, il m'a appris ce que change le fait d'écrire du code pour quelqu'un d'autre.";
 
@@ -57,7 +60,7 @@ const sections: CaseStudySection[] = [
   },
   {
     id: 'decisions',
-    title: 'Deux décisions techniques',
+    title: 'Trois décisions techniques',
     content: (
       <>
         <Decision
@@ -84,6 +87,18 @@ const sections: CaseStudySection[] = [
             'Une configuration de construction à part pour la démo, et un contrôle du contenu du paquet avant de publier.'
           }
         />
+        <Decision
+          title={'Un tableau utilisable au clavier'}
+          problem={
+            "Impossible de trier ou d'ouvrir une ligne sans souris. Et à chaque rendu, chaque élément recevait une clé React tirée au hasard : le tableau entier était reconstruit, même au simple survol d'une ligne."
+          }
+          choice={
+            "De vrais boutons dans les en-têtes, le tri annoncé aux lecteurs d'écran, des lignes qui s'ouvrent avec Entrée. Les clés identifient maintenant les données : le focus reste en place après un tri."
+          }
+          price={
+            'Les projets dont les tests cherchaient les anciens rôles des boutons doivent les adapter : le README explique comment.'
+          }
+        />
       </>
     ),
   },
@@ -94,13 +109,20 @@ const sections: CaseStudySection[] = [
       <>
         <BulletList
           items={[
-            "L'accessibilité. Les contrastes par défaut sont conformes, mais quelques rôles ARIA sont mal choisis, et le tri ne se pilote pas encore au clavier : c'est l'objet de la prochaine version.",
-            'La taille des colonnes et le tri par plusieurs critères, si un projet en a besoin.',
+            "Prévenir les lecteurs d'écran quand une recherche change le nombre de lignes affichées.",
+            'La largeur des colonnes et le tri par plusieurs critères, si un projet en a besoin.',
           ]}
         />
         <p>
-          Des tests automatisés couvrent déjà le tri, la recherche, la pagination et la mise à jour des lignes. Les
-          dernières versions ont été préparées avec un agent IA.
+          Des tests automatisés couvrent le tri, la recherche, la pagination, le clavier et la mise à jour des lignes.
+          Les dernières versions ont été préparées avec un agent IA.
+        </p>
+        <p>
+          J&apos;ai gardé la trace de ce chemin, avec l&apos;ancien code et le nouveau :{' '}
+          <a href={EVOLUTION_DOC} className="text-accent underline underline-offset-4">
+            comment la table a évolué, et pourquoi
+          </a>
+          .
         </p>
       </>
     ),
