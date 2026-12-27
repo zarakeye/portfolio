@@ -38,6 +38,9 @@ export type Project = {
   demoNote?: string;
 };
 
+/** Adresse d'une capture dans le site (fichiers de public/projets/). */
+export const screenshotPath = (screenshot: Screenshot) => `/projets/${screenshot.file}`;
+
 /** L'adresse de l'étude de cas d'un projet, s'il en a une. */
 export const caseStudyPath = (project: Project) => (project.hasCaseStudy ? `/projets/${project.slug}/` : undefined);
 

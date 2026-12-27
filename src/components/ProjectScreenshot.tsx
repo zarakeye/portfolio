@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import type { Screenshot } from '#/data/projects';
+import { screenshotPath, type Screenshot } from '#/data/projects';
 import { publicFileExists } from './publicFile';
 
 /** Format des captures : une fenêtre de 1440 × 900 pixels. */
@@ -8,7 +8,7 @@ const HEIGHT = 900;
 
 /** Une capture d'écran de projet, si le fichier a été déposé ; sinon rien. */
 export function ProjectScreenshot({ screenshot, priority = false }: { screenshot: Screenshot; priority?: boolean }) {
-  const src = `/projets/${screenshot.file}`;
+  const src = screenshotPath(screenshot);
   if (!publicFileExists(src)) return null;
   return (
     <Image
