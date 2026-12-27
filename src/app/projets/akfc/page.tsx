@@ -1,19 +1,14 @@
-import type { Metadata } from 'next';
 import { BulletList, CaseStudy, type CaseStudySection, Decision } from '#/components/CaseStudy';
+import { caseStudyMetadata } from '#/components/caseStudyMetadata';
 import { ProjectScreenshot } from '#/components/ProjectScreenshot';
 import { FEATURED_PROJECT } from '#/data/projects';
-import { PROFILE } from '#/data/profile';
 
 const [homeScreenshot, libraryScreenshot, galleryScreenshot] = FEATURED_PROJECT.screenshots;
 
 const introduction =
   "Un site vitrine et une plateforme de gestion pour une association d'arts martiaux. Je l'ai conçu et construit seul, bénévolement, du modèle de données au déploiement. Voici les choix qui ont compté, et ce qu'ils m'ont coûté.";
 
-export const metadata: Metadata = {
-  title: `Étude de cas : ${FEATURED_PROJECT.name} — ${PROFILE.name}`,
-  description: introduction,
-  alternates: { canonical: '/projets/akfc/' },
-};
+export const metadata = caseStudyMetadata(FEATURED_PROJECT, introduction);
 
 const sections: CaseStudySection[] = [
   {

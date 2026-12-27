@@ -119,7 +119,7 @@ export const TRAINING_PROJECTS: Project[] = [
     name: 'react-ts-tab-lib',
     tagline: 'Un composant Table React publié sur npm',
     description:
-      'Un tableau générique et typé : tri, recherche, pagination, et des styles personnalisables avec Tailwind, accessibles par défaut. Né pour HRnet, il sert aussi dans AKFC.',
+      'Un tableau générique et typé : tri, recherche, pagination, et des styles personnalisables avec Tailwind, aux contrastes conformes par défaut. Né pour HRnet, il sert aussi dans AKFC.',
     stack: ['React', 'TypeScript', 'Tailwind CSS', 'Vite', 'Vitest'],
     screenshots: [
       {
@@ -127,6 +127,7 @@ export const TRAINING_PROJECTS: Project[] = [
         alt: 'La page de démonstration de react-ts-tab-lib : un tableau trié, avec recherche et pagination.',
       },
     ],
+    hasCaseStudy: true,
     links: [
       { label: 'Démo', href: `https://tablelib.${DOMAIN}`, kind: 'demo' },
       { label: 'Code', href: `${GITHUB}/react-ts-tab-lib`, kind: 'code' },
@@ -152,6 +153,7 @@ export const TRAINING_PROJECTS: Project[] = [
     screenshots: [
       { file: 'argentbank.jpg', alt: "L'espace client d'ArgentBank : le profil de l'utilisateur et ses comptes." },
     ],
+    hasCaseStudy: true,
     links: [
       { label: 'Démo', href: `https://argentbank.${DOMAIN}`, kind: 'demo' },
       { label: "Code de l'interface", href: `${GITHUB}/argentbank`, kind: 'code' },
@@ -176,6 +178,7 @@ export const TRAINING_PROJECTS: Project[] = [
         alt: "Le tableau de bord de SportSee : activité quotidienne, sessions, performance et score d'un utilisateur.",
       },
     ],
+    hasCaseStudy: true,
     links: [
       { label: 'Démo', href: `https://sportsee.${DOMAIN}`, kind: 'demo' },
       { label: "Code de l'interface", href: `${GITHUB}/SportSee_frontend`, kind: 'code' },
@@ -192,6 +195,7 @@ export const TRAINING_PROJECTS: Project[] = [
     screenshots: [
       { file: 'kasa.jpg', alt: "La page d'un logement sur Kasa : carrousel de photos, hôte, équipements." },
     ],
+    hasCaseStudy: true,
     links: [
       { label: 'Démo', href: `https://kasa.${DOMAIN}`, kind: 'demo' },
       { label: 'Code', href: `${GITHUB}/kasa-app`, kind: 'code' },

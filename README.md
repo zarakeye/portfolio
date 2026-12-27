@@ -18,7 +18,7 @@ En ligne : **https://stephanebazze.fr**
   - `src/data/projects.ts` : les projets (texte, technologies, liens, identifiants de démo) ;
   - `src/data/technologies.ts` : chaque technologie et sa famille. La section « Compétences » se
     déduit des projets : chaque technologie y apparaît avec les projets qui l'emploient ;
-  - `src/app/projets/<slug>/page.tsx` : l'étude de cas d'un projet (AKFC, HRnet), sur le gabarit
+  - `src/app/projets/<slug>/page.tsx` : l'étude de cas d'un projet, sur le gabarit
     commun `src/components/CaseStudy.tsx`. Le champ `hasCaseStudy` du projet affiche le lien sur sa carte ;
   - `src/data/sections.ts` : les sections de la page, qui donnent à la fois le menu et les titres.
 - **Ma photo** : `public/photo.jpg`, déposée telle quelle. Sans elle, le site affiche mes initiales.

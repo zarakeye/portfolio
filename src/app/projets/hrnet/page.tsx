@@ -1,7 +1,6 @@
-import type { Metadata } from 'next';
 import { BulletList, CaseStudy, type CaseStudySection, Decision } from '#/components/CaseStudy';
+import { caseStudyMetadata } from '#/components/caseStudyMetadata';
 import { ProjectScreenshot } from '#/components/ProjectScreenshot';
-import { PROFILE } from '#/data/profile';
 import { projectBySlug } from '#/data/projects';
 
 const project = projectBySlug('hrnet');
@@ -10,11 +9,7 @@ const table = projectBySlug('react-ts-tab-lib');
 const introduction =
   "Un projet de formation, devenu une application complète. J'y ai migré une interface jQuery vers React, publié ma première bibliothèque sur npm, puis écrit une API. Fin 2026, je l'ai repris pour le rendre digne d'une mise en production.";
 
-export const metadata: Metadata = {
-  title: `Étude de cas : ${project.name} — ${PROFILE.name}`,
-  description: introduction,
-  alternates: { canonical: '/projets/hrnet/' },
-};
+export const metadata = caseStudyMetadata(project, introduction);
 
 const sections: CaseStudySection[] = [
   {
