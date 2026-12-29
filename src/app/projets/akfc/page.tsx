@@ -1,9 +1,10 @@
 import { BulletList, CaseStudy, type CaseStudySection, Decision } from '#/components/CaseStudy';
 import { caseStudyMetadata } from '#/components/caseStudyMetadata';
 import { ProjectScreenshot } from '#/components/ProjectScreenshot';
+import { ProjectVideo } from '#/components/ProjectVideo';
 import { FEATURED_PROJECT } from '#/data/projects';
 
-const [homeScreenshot, libraryScreenshot, galleryScreenshot] = FEATURED_PROJECT.screenshots;
+const [, libraryScreenshot, galleryScreenshot] = FEATURED_PROJECT.screenshots;
 
 const introduction =
   "Un site vitrine et une plateforme de gestion pour une association d'arts martiaux. Je l'ai conçu et construit seul, bénévolement, du modèle de données au déploiement. Voici les choix qui ont compté, et ce qu'ils m'ont coûté.";
@@ -40,7 +41,7 @@ const sections: CaseStudySection[] = [
             "Une administration complète : membres, cours, stages, demandes reçues, et une médiathèque qui se manipule comme l'explorateur de fichiers d'un ordinateur.",
           ]}
         />
-        <ProjectScreenshot screenshot={homeScreenshot} />
+        {FEATURED_PROJECT.video && <ProjectVideo video={FEATURED_PROJECT.video} projectName={FEATURED_PROJECT.name} />}
         <ProjectScreenshot screenshot={libraryScreenshot} />
         <p>
           Tout est en TypeScript, dans un seul dépôt : Next.js et React pour l&apos;interface, tRPC et Prisma sur

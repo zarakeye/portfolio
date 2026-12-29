@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import { screenshotPath, type Screenshot } from '#/data/projects';
+import { projectFilePath, type Screenshot } from '#/data/projects';
 import { publicFileExists } from './publicFile';
 
 /** Format des captures : une fenêtre de 1440 × 900 pixels. */
@@ -15,13 +15,13 @@ const HEIGHT = 900;
  */
 export function ProjectScreenshot({ screenshot }: { screenshot: Screenshot }) {
   const { file, lightFile, alt } = screenshot;
-  const hasLight = lightFile !== undefined && publicFileExists(screenshotPath(lightFile));
+  const hasLight = lightFile !== undefined && publicFileExists(projectFilePath(lightFile));
   const variants = hasLight
     ? [
-        { src: screenshotPath(lightFile), visibility: 'light-site:hidden' },
-        { src: screenshotPath(file), visibility: 'hidden light-site:block' },
+        { src: projectFilePath(lightFile), visibility: 'light-site:hidden' },
+        { src: projectFilePath(file), visibility: 'hidden light-site:block' },
       ]
-    : [{ src: screenshotPath(file), visibility: '' }];
+    : [{ src: projectFilePath(file), visibility: '' }];
 
   return variants
     .filter(({ src }) => publicFileExists(src))

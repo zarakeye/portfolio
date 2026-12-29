@@ -2,9 +2,10 @@ import { caseStudyPath, type Project } from '#/data/projects';
 import { DemoAccess } from './DemoAccess';
 import { ProjectLinks } from './ProjectLinks';
 import { ProjectScreenshot } from './ProjectScreenshot';
+import { ProjectVideo } from './ProjectVideo';
 import { TechList } from './TechList';
 
-/** Le projet phare, en pleine largeur : ses captures, ses points forts, ses liens. */
+/** Le projet phare, en pleine largeur : sa vidéo ou sa capture principale, ses autres captures, ses points forts, ses liens. */
 export function FeaturedProject({ project }: { project: Project }) {
   const [main, ...others] = project.screenshots;
   return (
@@ -25,7 +26,11 @@ export function FeaturedProject({ project }: { project: Project }) {
       <p className="mt-4 max-w-3xl text-muted">{project.description}</p>
       {main && (
         <div className="mt-8 grid gap-4">
-          <ProjectScreenshot screenshot={main} />
+          {project.video ? (
+            <ProjectVideo video={project.video} projectName={project.name} />
+          ) : (
+            <ProjectScreenshot screenshot={main} />
+          )}
           {others.length > 0 && (
             <div className="grid gap-4 sm:grid-cols-2">
               {others.map((screenshot) => (

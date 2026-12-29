@@ -1,13 +1,13 @@
 import type { Metadata } from 'next';
 import { PROFILE } from '#/data/profile';
-import { caseStudyPath, screenshotPath, type Project } from '#/data/projects';
+import { caseStudyPath, projectFilePath, type Project } from '#/data/projects';
 
 /** Titre, description, adresse et aperçu de partage d'une étude de cas, déduits du projet et de son introduction. */
 export function caseStudyMetadata(project: Project, introduction: string): Metadata {
   const title = `Étude de cas : ${project.name} — ${PROFILE.name}`;
   const path = caseStudyPath(project);
   // L'image d'aperçu : la première capture du projet.
-  const images = project.screenshots.slice(0, 1).map((shot) => ({ url: screenshotPath(shot.file), alt: shot.alt }));
+  const images = project.screenshots.slice(0, 1).map((shot) => ({ url: projectFilePath(shot.file), alt: shot.alt }));
   return {
     title,
     description: introduction,

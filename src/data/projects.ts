@@ -22,6 +22,16 @@ export type Screenshot = {
   alt: string;
 };
 
+/** Une vidéo de démonstration, muette, dans public/projets/. */
+export type ProjectVideo = {
+  file: string;
+  /** L'image montrée avant la lecture. */
+  poster: string;
+  duration: string;
+  /** Ce que la vidéo montre, scène par scène, pour qui ne la voit pas. */
+  transcript: string[];
+};
+
 /** Un identifiant de démonstration affiché sur la carte, pour essayer le projet sans demander. */
 export type DemoCredential = { label: string; value: string };
 
@@ -33,8 +43,10 @@ export type Project = {
   /** Points forts, montrés seulement pour le projet mis en avant. */
   highlights?: string[];
   stack: Technology[];
-  /** La première est l'image principale de la carte ; les suivantes, pour le projet phare. */
+  /** La première est l'image principale de la carte et celle des aperçus de lien ; les suivantes, pour le projet phare. */
   screenshots: Screenshot[];
+  /** Sur la carte du projet phare, elle prend la place de la première capture. */
+  video?: ProjectVideo;
   links: ProjectLink[];
   /** Le projet a son étude de cas, à l'adresse /projets/<slug>/ (voir caseStudyPath). */
   hasCaseStudy?: boolean;
@@ -43,8 +55,8 @@ export type Project = {
   demoNote?: string;
 };
 
-/** Adresse d'une capture dans le site (fichiers de public/projets/). */
-export const screenshotPath = (file: string) => `/projets/${file}`;
+/** Adresse, dans le site, d'un fichier de public/projets/ (capture, vidéo). */
+export const projectFilePath = (file: string) => `/projets/${file}`;
 
 /** L'adresse de l'étude de cas d'un projet, s'il en a une. */
 export const caseStudyPath = (project: Project) => (project.hasCaseStudy ? `/projets/${project.slug}/` : undefined);
@@ -96,6 +108,19 @@ export const FEATURED_PROJECT: Project = {
       alt: "Une galerie publique bloquée : pour chaque photo et chaque usage, un verdict vert, orange ou rouge selon l'accord des personnes taguées.",
     },
   ],
+  video: {
+    file: 'akfc-demo.mp4',
+    poster: 'akfc-demo.jpg',
+    duration: '1 min 37',
+    transcript: [
+      "L'accueil du site, avec son carrousel de photos, puis la page d'une discipline ouverte depuis le menu. Le club présente ses cours, et met son site à jour sans développeur.",
+      "En administration, la page « L'association » : on ajoute un bloc de texte sous les photos, on écrit une phrase, puis on publie la page en un clic.",
+      "La médiathèque : on ouvre un dossier de photos, puis l'aperçu de l'une d'elles.",
+      "Un responsable prépare une galerie publique avec trois photos. La troisième passe au rouge : une personne a refusé d'apparaître sur le site public, et l'application bloque la photo.",
+      "Côté membre, « Où j'apparais » montre les photos où l'on a été identifié. Le membre en refuse une : elle n'est plus diffusée hors du club, et ce refus peut s'annuler.",
+      'Un tableau trié au clavier : Tab pour atteindre une colonne, Entrée pour trier, Entrée encore pour inverser.',
+    ],
+  },
   links: [
     {
       label: 'Essayer la démo',

@@ -47,6 +47,19 @@ describe("page d'accueil", () => {
     }
   });
 
+  it("ne lance la vidéo d'AKFC qu'au clic, puis donne la main aux commandes du navigateur", () => {
+    const play = vi.spyOn(HTMLMediaElement.prototype, 'play').mockResolvedValue();
+    renderPage();
+    const video = screen.getByLabelText<HTMLVideoElement>('Vidéo de démonstration : AKFC');
+    expect(video.controls).toBe(false);
+    expect(video.preload).toBe('none');
+    fireEvent.click(screen.getByRole('button', { name: /^Voir la démo en vidéo/ }));
+    expect(play).toHaveBeenCalledOnce();
+    expect(video.controls).toBe(true);
+    expect(document.activeElement).toBe(video);
+    expect(screen.queryByRole('button', { name: /^Voir la démo en vidéo/ })).toBeNull();
+  });
+
   it("n'affiche aucun identifiant de démo resté à remplir", () => {
     const values = ALL_PROJECTS.flatMap((project) => project.demoCredentials ?? []).map(
       (credential) => credential.value,

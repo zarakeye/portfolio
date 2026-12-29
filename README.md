@@ -26,6 +26,8 @@ En ligne : **https://stephanebazze.fr**
   `projects.ts` avec leur texte alternatif. Une capture absente n'est simplement pas affichée.
   Un projet qui a deux thèmes peut donner aussi `lightFile` : le portfolio montre la capture opposée
   à son propre thème, pour qu'elle ressorte.
+- **La vidéo d'AKFC** : `public/projets/akfc-demo.mp4` et son affiche `akfc-demo.jpg`, déclarées dans
+  `projects.ts` (champ `video`) avec sa description écrite. Elle est muette, et ne se charge qu'au clic.
 
 ## Accessibilité
 
