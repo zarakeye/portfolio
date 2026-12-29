@@ -97,13 +97,17 @@ export const FEATURED_PROJECT: Project = {
     },
   ],
   links: [
-    { label: 'Essayer la démo', href: 'https://killercoda.com/zarakeye/scenario/akfc-demo', kind: 'demo' },
+    {
+      label: 'Essayer la démo',
+      href: 'https://codespaces.new/zarakeye/akfc?devcontainer_path=.devcontainer%2Fdemo%2Fdevcontainer.json',
+      kind: 'demo',
+    },
     { label: 'Site du club', href: 'https://akfc.fr', kind: 'site' },
     { label: 'Code', href: `${GITHUB}/akfc`, kind: 'code' },
   ],
   hasCaseStudy: true,
   demoNote:
-    "La démo lance pour vous une copie jetable de l'application, avec des données fictives, pendant une heure. Des parcours guidés montrent chaque fonctionnalité.",
+    "La démo ouvre une copie de l'application rien que pour vous, avec des données fictives et des parcours guidés. Il faut un compte GitHub (gratuit, sans carte bancaire) et compter quelques minutes de préparation.",
 };
 
 /** Les projets de la formation, dans l'ordre où ils sont présentés. */
