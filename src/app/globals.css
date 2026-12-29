@@ -31,6 +31,9 @@
   color-scheme: light;
 }
 
+/* light-site : une classe qui ne vaut que sur le thème clair du portfolio. */
+@custom-variant light-site (&:where([data-theme='light'] *));
+
 @theme inline {
   --color-surface: var(--surface);
   --color-card: var(--card);

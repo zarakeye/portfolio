@@ -6,19 +6,33 @@ import { publicFileExists } from './publicFile';
 const WIDTH = 1440;
 const HEIGHT = 900;
 
-/** Une capture d'écran de projet, si le fichier a été déposé ; sinon rien. */
-export function ProjectScreenshot({ screenshot, priority = false }: { screenshot: Screenshot; priority?: boolean }) {
-  const src = screenshotPath(screenshot);
-  if (!publicFileExists(src)) return null;
-  return (
-    <Image
-      src={src}
-      alt={screenshot.alt}
-      width={WIDTH}
-      height={HEIGHT}
-      priority={priority}
-      sizes="(min-width: 1024px) 960px, 100vw"
-      className="aspect-[16/10] w-full rounded-lg border border-border object-cover object-top"
-    />
-  );
+/**
+ * Une capture d'écran de projet, si le fichier a été déposé ; sinon rien.
+ *
+ * Quand la capture existe dans les deux thèmes, les deux images sont dans la page et le CSS montre
+ * celle qui contraste avec le thème du portfolio. L'autre, en `display: none`, n'est ni téléchargée
+ * (chargement différé) ni lue par les lecteurs d'écran.
+ */
+export function ProjectScreenshot({ screenshot }: { screenshot: Screenshot }) {
+  const { file, lightFile, alt } = screenshot;
+  const hasLight = lightFile !== undefined && publicFileExists(screenshotPath(lightFile));
+  const variants = hasLight
+    ? [
+        { src: screenshotPath(lightFile), visibility: 'light-site:hidden' },
+        { src: screenshotPath(file), visibility: 'hidden light-site:block' },
+      ]
+    : [{ src: screenshotPath(file), visibility: '' }];
+
+  return variants
+    .filter(({ src }) => publicFileExists(src))
+    .map(({ src, visibility }) => (
+      <Image
+        key={src}
+        src={src}
+        alt={alt}
+        width={WIDTH}
+        height={HEIGHT}
+        className={`aspect-[16/10] w-full rounded-lg border border-border object-cover object-top ${visibility}`}
+      />
+    ));
 }

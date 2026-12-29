@@ -13,6 +13,11 @@ export type ProjectLink = {
  */
 export type Screenshot = {
   file: string;
+  /**
+   * La même vue, application en thème clair, si elle a les deux thèmes. Le portfolio montre alors la
+   * capture opposée à son propre thème, pour qu'elle ressorte sur le fond ; `file` est la sombre.
+   */
+  lightFile?: string;
   /** Ce que montre la capture, pour qui ne la voit pas. */
   alt: string;
 };
@@ -39,7 +44,7 @@ export type Project = {
 };
 
 /** Adresse d'une capture dans le site (fichiers de public/projets/). */
-export const screenshotPath = (screenshot: Screenshot) => `/projets/${screenshot.file}`;
+export const screenshotPath = (file: string) => `/projets/${file}`;
 
 /** L'adresse de l'étude de cas d'un projet, s'il en a une. */
 export const caseStudyPath = (project: Project) => (project.hasCaseStudy ? `/projets/${project.slug}/` : undefined);
@@ -77,14 +82,17 @@ export const FEATURED_PROJECT: Project = {
   screenshots: [
     {
       file: 'akfc-accueil.jpg',
+      lightFile: 'akfc-accueil-clair.jpg',
       alt: "Page d'accueil du site du club : le carrousel de photos des entraînements, puis le logo.",
     },
     {
       file: 'akfc-mediatheque.jpg',
+      lightFile: 'akfc-mediatheque-clair.jpg',
       alt: "La médiathèque en administration : l'arborescence des dossiers, trois photos, et l'aperçu de celle qui est sélectionnée.",
     },
     {
       file: 'akfc-galerie.jpg',
+      lightFile: 'akfc-galerie-clair.jpg',
       alt: "Une galerie publique bloquée : pour chaque photo et chaque usage, un verdict vert, orange ou rouge selon l'accord des personnes taguées.",
     },
   ],

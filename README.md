@@ -24,6 +24,8 @@ En ligne : **https://stephanebazze.fr**
 - **Ma photo** : `public/photo.jpg`, déposée telle quelle. Sans elle, le site affiche mes initiales.
 - **Les captures des projets** : `public/projets/<fichier>.jpg`, 1440 × 900, déclarées dans
   `projects.ts` avec leur texte alternatif. Une capture absente n'est simplement pas affichée.
+  Un projet qui a deux thèmes peut donner aussi `lightFile` : le portfolio montre la capture opposée
+  à son propre thème, pour qu'elle ressorte.
 
 ## Accessibilité
 

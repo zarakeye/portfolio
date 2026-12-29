@@ -7,7 +7,7 @@ export function caseStudyMetadata(project: Project, introduction: string): Metad
   const title = `Étude de cas : ${project.name} — ${PROFILE.name}`;
   const path = caseStudyPath(project);
   // L'image d'aperçu : la première capture du projet.
-  const images = project.screenshots.slice(0, 1).map((shot) => ({ url: screenshotPath(shot), alt: shot.alt }));
+  const images = project.screenshots.slice(0, 1).map((shot) => ({ url: screenshotPath(shot.file), alt: shot.alt }));
   return {
     title,
     description: introduction,
