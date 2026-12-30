@@ -28,7 +28,7 @@ export function CaseStudy({
       </Link>
       <header className="mt-8 border-b border-border pb-10">
         <p className="text-sm font-semibold uppercase tracking-[0.2em] text-accent">Étude de cas</p>
-        <h1 id="etude-titre" className="mt-2 font-display text-5xl font-semibold tracking-tight sm:text-6xl">
+        <h1 id="etude-titre" className="mt-2 font-display text-4xl font-semibold tracking-tight wrap-break-word sm:text-6xl">
           {project.name}
         </h1>
         <p className="mt-4 text-xl font-medium">{project.tagline}</p>

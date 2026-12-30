@@ -3,7 +3,7 @@ import { caseStudyMetadata } from '#/components/caseStudyMetadata';
 import { ProjectScreenshot } from '#/components/ProjectScreenshot';
 import { projectBySlug } from '#/data/projects';
 
-const project = projectBySlug('react-ts-tab-lib');
+const project = projectBySlug('react-table');
 
 /** La doc du dépôt qui raconte l'évolution du composant. */
 const EVOLUTION_DOC = `${project.links.find((link) => link.kind === 'code')?.href}/blob/main/docs/evolution.md`;
@@ -32,6 +32,10 @@ const sections: CaseStudySection[] = [
           Le projet HRnet demandait de remplacer un plugin jQuery par un composant React, publié à part. J&apos;ai
           choisi le tableau : c&apos;est la pièce centrale d&apos;une application de gestion, et elle revient dans
           presque tous les projets.
+        </p>
+        <p>
+          La bibliothèque s&apos;est d&apos;abord appelée react-ts-tab-lib. Je l&apos;ai renommée fin 2026 : « table »
+          dit mieux ce qu&apos;elle est, et @zarakeye réunira mes prochains paquets.
         </p>
         <ProjectScreenshot screenshot={project.screenshots[0]} />
       </>
@@ -129,6 +133,6 @@ const sections: CaseStudySection[] = [
   },
 ];
 
-export default function TabLibCaseStudy() {
+export default function ReactTableCaseStudy() {
   return <CaseStudy project={project} introduction={introduction} sections={sections} />;
 }

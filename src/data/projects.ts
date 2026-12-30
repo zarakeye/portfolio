@@ -144,7 +144,9 @@ export const TRAINING_PROJECTS: Project[] = [
     description:
       "Migration vers React d'une application interne de gestion des employés, avec une bibliothèque de composant créée pour remplacer un plugin jQuery. Après la formation, je lui ai ajouté une API Express avec Prisma et PostgreSQL, sécurisée et documentée.",
     stack: ['React', 'TypeScript', 'Zustand', 'Vite', 'Tailwind CSS', 'Node.js / Express', 'Prisma', 'PostgreSQL'],
-    screenshots: [{ file: 'hrnet.jpg', alt: 'La liste des employés de HRnet, dans le tableau de react-ts-tab-lib.' }],
+    screenshots: [
+      { file: 'hrnet.jpg', alt: 'La liste des employés de HRnet, dans le tableau de @zarakeye/react-table.' },
+    ],
     links: [
       { label: 'Démo', href: `https://hrnet.${DOMAIN}`, kind: 'demo' },
       { label: "Code de l'interface", href: `${GITHUB}/HRnet`, kind: 'code' },
@@ -155,23 +157,23 @@ export const TRAINING_PROJECTS: Project[] = [
     demoNote: 'Données fictives, réinitialisées chaque nuit.',
   },
   {
-    slug: 'react-ts-tab-lib',
-    name: 'react-ts-tab-lib',
+    slug: 'react-table',
+    name: '@zarakeye/react-table',
     tagline: 'Un composant Table React publié sur npm',
     description:
       "Un tableau générique et typé : tri, recherche, pagination, et des styles personnalisables avec Tailwind. Il s'utilise au clavier comme à la souris. Né pour HRnet, il sert aussi dans AKFC.",
     stack: ['React', 'TypeScript', 'Tailwind CSS', 'Vite', 'Vitest'],
     screenshots: [
       {
-        file: 'react-ts-tab-lib.jpg',
-        alt: 'La page de démonstration de react-ts-tab-lib : un tableau trié, avec recherche et pagination.',
+        file: 'react-table.jpg',
+        alt: 'La page de démonstration de @zarakeye/react-table : un tableau trié, avec recherche et pagination.',
       },
     ],
     hasCaseStudy: true,
     links: [
       { label: 'Démo', href: `https://tablelib.${DOMAIN}`, kind: 'demo' },
-      { label: 'Code', href: `${GITHUB}/react-ts-tab-lib`, kind: 'code' },
-      { label: 'Paquet npm', href: 'https://www.npmjs.com/package/react-ts-tab-lib', kind: 'package' },
+      { label: 'Code', href: `${GITHUB}/react-table`, kind: 'code' },
+      { label: 'Paquet npm', href: 'https://www.npmjs.com/package/@zarakeye/react-table', kind: 'package' },
     ],
   },
   {
