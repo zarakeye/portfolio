@@ -34,7 +34,7 @@ const sections: CaseStudySection[] = [
           presque tous les projets.
         </p>
         <p>
-          La bibliothèque s&apos;est d&apos;abord appelée react-ts-tab-lib. Je l&apos;ai renommée fin 2026 : « table »
+          La bibliothèque s&apos;est d&apos;abord appelée react-ts-tab-lib. Je l&apos;ai renommée fin 2026 : « react-table »
           dit mieux ce qu&apos;elle est, et @zarakeye réunira mes prochains paquets.
         </p>
         <ProjectScreenshot screenshot={project.screenshots[0]} />
